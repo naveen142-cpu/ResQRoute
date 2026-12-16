@@ -1,0 +1,41 @@
+{
+  "traffic_classifier": {
+    "model": "RandomForestClassifier",
+    "accuracy": 0.7688,
+    "features": [
+      "hour_of_day",
+      "is_weekend",
+      "is_junction",
+      "is_flyover",
+      "is_arterial",
+      "seg_distance_km",
+      "prior_density"
+    ]
+  },
+  "eta_regressor": {
+    "model": "GradientBoostingRegressor",
+    "mae_minutes": 0.897,
+    "r2": 0.9902,
+    "features": [
+      "road_distance_km",
+      "hour_of_day",
+      "is_weekend",
+      "heavy_zone_count",
+      "moderate_zone_count",
+      "siren_priority"
+    ]
+  },
+  "dispatch_scorer": {
+    "model": "GradientBoostingRegressor+SHAP",
+    "mae_score": 0.715,
+    "r2": 0.9946,
+    "features": [
+      "eta_minutes",
+      "distance_km",
+      "equipment_match_ratio",
+      "fuel_level",
+      "tier_match",
+      "driver_rating"
+    ]
+  }
+}
